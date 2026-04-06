@@ -1,6 +1,8 @@
 @use '@scss_variables' as v;
 @use '@scss_mixin' as *;
 
+@use 'sass:map';
+
 $image-size: clamp(280px, 50vw, 500px);
 
 .container {
@@ -36,7 +38,7 @@ $image-size: clamp(280px, 50vw, 500px);
   }
 }
 
-@media screen and (width <= map-get(v.$breakpoints, 'md')) {
+@media screen and (width <= map.get(v.$breakpoints, 'md')) {
   .container {
     flex-direction: column;
     align-items: center;
