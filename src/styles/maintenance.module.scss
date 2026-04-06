@@ -1,0 +1,49 @@
+@use '@scss_variables' as v;
+
+.maintenance_container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: v.$unit * 4;
+  background-color: v.$bg-primary;
+  color: v.$txt-gray;
+  text-align: center;
+  padding: 0 v.$spacing-md;
+}
+
+.icon_area {
+  color: v.$btn-1-normal;
+  font-size: v.$unit * 8;
+  margin-bottom: v.$unit;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$unit * 2;
+  max-width: 500px;
+}
+
+.title {
+  font-size: v.$fz-huge;
+  font-weight: v.$font-bold;
+  color: v.$txt-black;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.description {
+  font-size: v.$fz-normal;
+  color: v.$txt-light-gray;
+  line-height: 1.5;
+}
+
+.status_line {
+  width: 60px;
+  height: 2px;
+  background-color: v.$btn-1-normal;
+  margin-top: v.$spacing-md;
+}

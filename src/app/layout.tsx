@@ -9,6 +9,8 @@ import WebHeader from '@components/web_root_layout/web_header/WebHeader';
 import WebBody from '@components/web_root_layout/web_body/WebBody';
 import WebFooter from '@components/web_root_layout/web_footer/WebFooter';
 import AppContexts from '@/contexts/AppContexts';
+import Maintenance from '@/components/Maintenance';
+import { MAINTENANCE_MODE } from '@/const/maintenance';
 
 export const metadata: Metadata = {
   title: 'Neo Profile',
@@ -34,11 +36,15 @@ function layout({ children }: Props) {
         <meta charSet="utf-8" />
       </head>
       <body id="root" className={`${tektur.className}`}>
-        <AppContexts>
-          <WebHeader />
-          <WebBody>{children}</WebBody>
-          <WebFooter />
-        </AppContexts>
+        {MAINTENANCE_MODE ? (
+          <Maintenance />
+        ) : (
+          <AppContexts>
+            <WebHeader />
+            <WebBody>{children}</WebBody>
+            <WebFooter />
+          </AppContexts>
+        )}
       </body>
     </html>
   );
